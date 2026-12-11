@@ -1,0 +1,12 @@
+{
+  "name": "webscrapingapi",
+  "displayName": "WebScrapingAPI",
+  "description": "Read any web page, search Google and other engines, and extract structured data from your agent.",
+  "version": "0.1.0",
+  "author": {
+    "name": "WebScrapingAPI",
+    "url": "https://www.webscrapingapi.com"
+  },
+  "homepage": "https://www.webscrapingapi.com",
+  "keywords": ["web scraping", "search", "mcp", "data extraction"]
+}
