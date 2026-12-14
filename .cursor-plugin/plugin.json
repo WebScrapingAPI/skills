@@ -1,12 +1,33 @@
 {
   "name": "webscrapingapi",
   "displayName": "WebScrapingAPI",
-  "description": "Read any web page, search Google and other engines, and extract structured data from your agent.",
-  "version": "0.1.0",
+  "description": "Search and read public pages, query structured data and AI models, interact with a browser, track jobs and usage, or build WebScrapingAPI integrations.",
+  "version": "0.1.1",
   "author": {
-    "name": "WebScrapingAPI",
-    "url": "https://www.webscrapingapi.com"
+    "name": "WebScrapingAPI"
   },
   "homepage": "https://www.webscrapingapi.com",
-  "keywords": ["web scraping", "search", "mcp", "data extraction"]
+  "repository": "https://github.com/WebScrapingAPI/skills",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "web scraping",
+    "search",
+    "mcp",
+    "data extraction"
+  ],
+  "variables": {
+    "type": "object",
+    "properties": {
+      "WEBSCRAPINGAPI_MCP_TOKEN": {
+        "type": "string",
+        "title": "WebScrapingAPI MCP token",
+        "description": "Enter just the token from https://app.webscrapingapi.com/mcp. Keep it private and omit the Bearer prefix.",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "WEBSCRAPINGAPI_MCP_TOKEN"
+    ]
+  }
 }
