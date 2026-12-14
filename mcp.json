@@ -1,7 +1,10 @@
 {
   "mcpServers": {
     "webscrapingapi": {
-      "url": "https://mcp.webscrapingapi.com/mcp"
+      "url": "https://mcp.webscrapingapi.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${WEBSCRAPINGAPI_MCP_TOKEN}"
+      }
     }
   }
 }

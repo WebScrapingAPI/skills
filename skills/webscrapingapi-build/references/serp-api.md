@@ -1,29 +1,21 @@
 # SERP API
 
-`GET https://serpapi.webscrapingapi.com/v2` with `api_key` and `engine`. Parameters an engine doesn't accept return `Parameter '<name>' not allowed.`
+Send GET to `https://serpapi.webscrapingapi.com/v2` with `api_key`, `engine` and the engine's inputs. Pass the original query to the URL builder. Engine-specific parameters are validated separately.
 
-| Engine | Required input |
+| Engine | Input |
 | --- | --- |
 | `google`, `bing`, `duckduckgo`, `yandex`, `google_trends`, `google_flights` | `q` |
-| `google_async` | `q` (returns a `response_id`; see below) |
 | `google_hotels` | `type=search` with `q`, or `type=place` with `pid` |
 | `google_maps` | `type=search` with `q`, or `type=place` with `data` |
-| `google_maps_reviews` | `fid` |
 | `google_reverse_image` | `url` |
+| `google_async` | `q` for a background Google search |
 
-Only these engines are supported.
+For a standard Google search use `engine=google`, `q` and `response=json`. Check `organic` and `organic_results` for ranked results. Handle a missing section without assuming that every engine uses the Google response shape. Where supported, `response=html` returns raw HTML in `result`. For AI prompt results see the [Data API](data-api.md).
 
-`response=json` returns parsed JSON where the engine supports it; `response=html` returns raw HTML in `result`. Organic results are in `organic` (some responses use `organic_results`); check both.
+## Async Google search
 
-```bash
-curl --get "https://serpapi.webscrapingapi.com/v2" \
-  --data-urlencode "api_key=$WEBSCRAPINGAPI_API_KEY" \
-  --data-urlencode "engine=google" \
-  --data-urlencode "q=coffee" \
-  --data-urlencode "response=json" \
-  --data-urlencode "device=desktop"
-```
+1. Submit once on the SERP endpoint with `engine=google_async` and `q`. Save `snapshot_id` or, if absent, `response_id`. Check for an accepted job even on an HTTP error. If acceptance is uncertain, stop and follow [recovery rules](errors.md).
+2. Switch to GET on the **snapshot endpoint** `https://ecom.webscrapingapi.com/v1`. Use the original SERP key as `api_key`, the saved ID as `snapshot_id` and `type=serp`. Omit `engine` and `q`. Repeating the original search starts another job.
+3. If the job is pending, poll that same snapshot within the [polling limits](errors.md). Stop on failure or completed results.
 
-Async: submit with `engine=google_async`, then poll with `snapshot_id=<response_id>&type=serp`. Async also accepts `device` (`mobile`, `tablet`), `response=json` and `country`.
-
-Answers from AI assistants (ChatGPT) are a Data API engine (`chatgpt_async`), not a SERP engine.
+See [Google Search](https://docs.webscrapingapi.com/google-search-api/google-search-engines/google-search-api) and [Google async retrieval](https://docs.webscrapingapi.com/google-search-api/google-search-engines/google-search-api-async).
